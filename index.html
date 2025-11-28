@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIC News Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div id="header-info"></div>
+    </header>
+    
+    <main>
+        <div class="tabs">
+            <div class="tabs-left">
+                <button class="tab-button active" data-tab="inside">Cá dentro</button>
+                <button class="tab-button" data-tab="outside">Lá fora</button>
+                <button class="tab-button" data-tab="generator">Gerador</button>
+            </div>
+            <div class="tabs-right">
+                <button class="tab-button delete-button">Reiniciar</button>
+            </div>
+        </div>
+        
+        <div class="tab-content active" id="inside">
+            <div class="content">
+                <h2>Texto</h2>
+                <textarea class="main-textarea" id="inside-text"></textarea>
+                
+                <h2>Notícias</h2>
+                <div class="news-controls">
+                    <button id="add-news" class="control-button">+ Adicionar notícia</button>
+                    <span id="news-count">1 notícia</span>
+                </div>
+                <table class="news-table">
+                    <tbody id="news-container">
+                        <tr class="news-item" draggable="true">
+                            <td class="drag-handle">☰</td>
+                            <td>
+                                <textarea class="news-input" placeholder="Título da notícia..."></textarea>
+                            </td>
+                            <td>
+                                <textarea class="news-input" placeholder="Link da notícia..."></textarea>
+                            </td>
+                            <td class="delete-cell">
+                                <button class="delete-news">×</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="button-container">
+                    <button id="generate-button" class="control-button">Gerar código</button>
+                </div>
+
+                <section id="generatedcode-inside" class="generated-section">
+                    <div class="code-header">
+                        <h2>Código gerado:</h2>
+                        <button class="copy-button" title="Copiar código" aria-label="Copiar código">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 24 24">
+                                <path d="M16 1H4C2.9 1 2 1.9 2 3v14h2V3h12V1zm3 4H8C6.9 5 6 5.9 6 7v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <textarea class="main-textarea" id="generatedcode-textarea"></textarea>
+                </section>
+            </div>
+        </div>
+        <div class="tab-content" id="outside">
+            <div class="content">
+                <h2>Texto</h2>
+                <textarea class="main-textarea" id="outside-text"></textarea>
+                
+                <h2>Notícias</h2>
+                <div class="news-controls">
+                    <button id="add-news-outside" class="control-button">+ Adicionar notícia</button>
+                    <span id="news-count-outside">1 notícia</span>
+                </div>
+                <table class="news-table">
+                    <tbody id="news-container-outside">
+                        <tr class="news-item" draggable="true">
+                            <td class="drag-handle">☰</td>
+                            <td>
+                                <textarea class="news-input" placeholder="Título da notícia..."></textarea>
+                            </td>
+                            <td>
+                                <textarea class="news-input" placeholder="Link da notícia..."></textarea>
+                            </td>
+                            <td class="delete-cell">
+                                <button class="delete-news">×</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="button-container">
+                    <button id="generate-button-outside" class="control-button">Gerar código</button>
+                </div>
+
+                <section id="generatedcode-outside" class="generated-section">
+                    <div class="code-header">
+                        <h2>Código gerado:</h2>
+                        <button class="copy-button" title="Copiar código" aria-label="Copiar código">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 24 24">
+                                <path d="M16 1H4C2.9 1 2 1.9 2 3v14h2V3h12V1zm3 4H8C6.9 5 6 5.9 6 7v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <textarea class="main-textarea" id="generatedcode-textarea-outside"></textarea>
+                </section>
+            </div>
+        </div>
+        <div class="tab-content" id="generator">
+            <div class="generator-columns">
+                <div class="generator-col">
+                    <h3 class="generator-title">Cá Dentro</h3>
+                    <div class="generator-image-wrapper">
+                        <canvas id="cadentro-canvas" width="1240" height="654" style="width:100%;max-width:1240px;aspect-ratio:1240/654;display:block;"></canvas>
+                    </div>
+                </div>
+                <div class="generator-col">
+                    <h3 class="generator-title">Lá Fora</h3>
+                    <div class="generator-image-wrapper">
+                        <canvas id="lafora-canvas" width="1240" height="654" style="width:100%;max-width:1240px;aspect-ratio:1240/654;display:block;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <a class="footer-info" href="https://www.apdc.pt/">© Copyright APDC 2025</a>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
